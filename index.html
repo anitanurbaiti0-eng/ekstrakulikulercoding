@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Toko Kue — Pesan Sekarang</title>
+  <meta name="description" content="Toko kue rumahan: pesanan bolu, tart, dan kue ulang tahun. Hubungi lewat telepon/WhatsApp untuk pesan cepat." />
+  <style>
+    :root{--bg:#fff9f4;--card:#ffffff;--accent:#c2410c;--muted:#6b6b6b}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;background:linear-gradient(180deg,#fff 0%, #fff9f4 100%);color:#111}
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#ffd6a5,#ff7b54);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+    h1{margin:0;font-size:1.5rem}
+    p.lead{margin:6px 0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+
+    .products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .product{border-radius:10px;overflow:hidden;border:1px solid #f0e6e0}
+    .product img{width:100%;height:160px;object-fit:cover;display:block}
+    .product .info{padding:10px}
+    .price{font-weight:700;color:var(--accent)}
+
+    .btn{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .ghost{background:transparent;border:1px solid #eee;padding:8px 12px;border-radius:8px}
+
+    form label{display:block;font-size:0.9rem;color:var(--muted);margin-top:8px}
+    input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #eee;margin-top:6px}
+
+    .contact{display:flex;gap:8px;align-items:center}
+    .contact a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+    .phone{font-weight:700;color:#111}
+
+    footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
+
+    @media (max-width:920px){.grid{grid-template-columns:1fr}.products{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">KUE</div>
+      <div>
+        <h1>Toko Kue Manis — Pesan Sekarang</h1>
+        <p class="lead">Kue bolu, tart, cupcakes, dan kue ulang tahun — dibuat segar tiap hari. Pengiriman & ambil di tempat tersedia.</p>
+      </div>
+    </header>
+
+    <main class="grid" role="main">
+      <section>
+        <div class="card">
+          <h2>Produk Unggulan</h2>
+          <div class="products" id="productList">
+            <!-- Produk diisi lewat JS -->
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2>Testimoni</h2>
+          <p style="margin:8px 0"><em>"Rasanya lembut dan tidak terlalu manis. Pengiriman cepat!"</em> — Rina</p>
+          <p style="margin:8px 0"><em>"Cake ultahnya cantik, pas dikirim sesuai foto."</em> — Budi</p>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Hubungi & Pesan</h3>
+          <p class="lead">Telepon / WhatsApp untuk pesan cepat:</p>
+          <div class="contact" style="margin-bottom:8px">
+            <a href="tel:085694162975" class="phone">0856-9416-2975</a>
+            <a href="https://wa.me/6285694162975" target="_blank" rel="noopener" class="btn">Chat WA</a>
+          </div>
+
+          <form id="orderForm">
+            <label for="name">Nama</label>
+            <input id="name" name="name" required />
+
+            <label for="phone">No. Telepon</label>
+            <input id="phone" name="phone" placeholder="0856xxxx" required />
+
+            <label for="product">Pilih Produk</label>
+            <select id="product" name="product"></select>
+
+            <label for="qty">Jumlah</label>
+            <input id="qty" name="qty" type="number" min="1" value="1" />
+
+            <label for="notes">Catatan (mis. tanggal pengiriman, ucapan)</label>
+            <textarea id="notes" name="notes" rows="3"></textarea>
+
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button type="button" class="btn" id="sendOrder">Kirim Pesanan</button>
+              <button type="reset" class="ghost">Reset</button>
+            </div>
+          </form>
+
+          <p style="margin-top:10px;color:var(--muted)">Atau langsung hubungi: <a href="tel:085694162975">0856-9416-2975</a></p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Info</h3>
+          <p style="margin:6px 0">Waktu buka: Senin–Sabtu, 08:00–18:00. Pesanan custom minimal 2 hari kerja.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>&copy; Toko Kue Manis — Hub: 0856-9416-2975</p>
+    </footer>
+  </div>
+
+  <script>
+    // Data produk contoh
+    const products = [
+      {id:'bolu-vanila', name:'Bolu Vanila (20 cm)', price:65000, img:'https://images.unsplash.com/photo-1542831371-d531d36971e6?auto=format&fit=crop&w=800&q=60'},
+      {id:'tart-cokelat', name:'Tart Cokelat (18 cm)', price:85000, img:'https://images.unsplash.com/photo-1604908177522-3d237c6b4a6f?auto=format&fit=crop&w=800&q=60'},
+      {id:'cupcake', name:'Cupcake (paket 6)', price:45000, img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=60'},
+      {id:'kue-ultah', name:'Kue Ulang Tahun Custom', price:150000, img:'https://images.unsplash.com/photo-1541199249257-45a3b0e0f0d8?auto=format&fit=crop&w=800&q=60'}
+    ];
+
+    const productList = document.getElementById('productList');
+    const productSelect = document.getElementById('product');
+
+    function currency(n){ return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
+    products.forEach(p=>{
+      // render card
+      const el = document.createElement('div'); el.className='product';
+      el.innerHTML = `<img src="${p.img}" alt="${p.name}" /><div class="info"><h4 style=margin:0>${p.name}</h4><p class=price>${currency(p.price)}</p><div style=display:flex;gap:8px;margin-top:6px><button class=btn data-id="${p.id}">Pesan</button><button class=ghost data-id="${p.id}">Lihat</button></div></div>`;
+      productList.appendChild(el);
+
+      // add to select
+      const opt = document.createElement('option'); opt.value = p.id; opt.textContent = `${p.name} — ${currency(p.price)}`; productSelect.appendChild(opt);
+    });
+
+    // Handle 'Pesan' button on products: prefill form
+    productList.addEventListener('click', e=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      const id = btn.getAttribute('data-id'); if(!id) return;
+      document.getElementById('product').value = id;
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    // Send order: open WhatsApp prefilled message (fallback to mailto if user cancels)
+    document.getElementById('sendOrder').addEventListener('click', ()=>{
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const productId = document.getElementById('product').value;
+      const qty = document.getElementById('qty').value;
+      const notes = document.getElementById('notes').value.trim();
+      if(!name || !phone){ alert('Tolong isi nama dan nomor telepon.'); return; }
+      const prod = products.find(p=>p.id===productId) || products[0];
+      const text = `Halo%20Toko%20Kue%20Manis,%0ASaya%20ingin%20memesan:%0A- Nama:%20${encodeURIComponent(name)}%0A- Telpon:%20${encodeURIComponent(phone)}%0A- Produk:%20${encodeURIComponent(prod.name)}%0A- Jumlah:%20${encodeURIComponent(qty)}%0A- Catatan:%20${encodeURIComponent(notes)}%0A%0ATerima%20kasih!`;
+      // open WhatsApp (Indonesia number). If user doesn't have WA, they can still use tel: link
+      const waUrl = `https://wa.me/6285694162975?text=${text}`;
+      window.open(waUrl, '_blank');
+    });
+  </script>
+</body>
+</html>
